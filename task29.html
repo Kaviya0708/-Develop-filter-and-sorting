@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filter & Sorting</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:20px;
+}
+
+.controls{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+select{
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.price{
+    color:green;
+    font-size:22px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<h1>🛍️ Product Filter & Sorting</h1>
+
+<div class="controls">
+    <select id="categoryFilter" onchange="filterProducts()">
+        <option value="all">All Categories</option>
+        <option value="electronics">Electronics</option>
+        <option value="fashion">Fashion</option>
+    </select>
+
+    <select onchange="sortProducts(this.value)">
+        <option value="">Sort By</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+    </select>
+</div>
+
+<div class="products" id="productList"></div>
+
+<script>
+let products = [
+    {name:"Smart Watch", price:2999, category:"electronics"},
+    {name:"Headphones", price:1999, category:"electronics"},
+    {name:"Laptop", price:54999, category:"electronics"},
+    {name:"Sports Shoes", price:3499, category:"fashion"},
+    {name:"T-Shirt", price:999, category:"fashion"}
+];
+
+function displayProducts(items){
+    let html = "";
+
+    items.forEach(product => {
+        html += `
+        <div class="card">
+            <h3>${product.name}</h3>
+            <p>${product.category}</p>
+            <div class="price">₹${product.price}</div>
+        </div>
+        `;
+    });
+
+    document.getElementById("productList").innerHTML = html;
+}
+
+function filterProducts(){
+    let category =
+    document.getElementById("categoryFilter").value;
+
+    if(category === "all"){
+        displayProducts(products);
+        return;
+    }
+
+    let filtered =
+    products.filter(product =>
+        product.category === category
+    );
+
+    displayProducts(filtered);
+}
+
+function sortProducts(order){
+
+    let sorted = [...products];
+
+    if(order === "low"){
+        sorted.sort((a,b) => a.price - b.price);
+    }
+
+    if(order === "high"){
+        sorted.sort((a,b) => b.price - a.price);
+    }
+
+    displayProducts(sorted);
+}
+
+displayProducts(products);
+</script>
+
+</body>
+</html>
